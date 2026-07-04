@@ -1,0 +1,53 @@
+<svg width="860" height="360" viewBox="0 0 860 360" fill="none" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif">
+  <rect width="860" height="360" rx="16" fill="#0b1220"/>
+  <text x="30" y="42" fill="#e2e8f0" font-size="18" font-weight="700">Lineage Sentinel architecture</text>
+
+  <!-- Browser / UI -->
+  <rect x="30" y="70" width="220" height="240" rx="12" fill="#0f1a2e" stroke="#1e293b"/>
+  <text x="46" y="98" fill="#94a3b8" font-size="12" font-weight="700">Next.js dashboard</text>
+  <rect x="46" y="112" width="188" height="34" rx="7" fill="#111c33" stroke="#233">
+  </rect>
+  <text x="58" y="134" fill="#cbd5e1" font-size="12">Lineage graph + findings</text>
+  <rect x="46" y="156" width="188" height="34" rx="7" fill="#111c33" stroke="#233"/>
+  <text x="58" y="178" fill="#cbd5e1" font-size="12">Write-back button</text>
+  <rect x="46" y="200" width="188" height="34" rx="7" fill="#111c33" stroke="#233"/>
+  <text x="58" y="222" fill="#cbd5e1" font-size="12">Settings (BYO keys)</text>
+  <text x="46" y="264" fill="#64748b" font-size="11">Keys in localStorage,</text>
+  <text x="46" y="280" fill="#64748b" font-size="11">forwarded per request.</text>
+
+  <!-- Agent / API -->
+  <rect x="320" y="70" width="220" height="240" rx="12" fill="#0f1a2e" stroke="#1e293b"/>
+  <text x="336" y="98" fill="#94a3b8" font-size="12" font-weight="700">Risk agent (API route)</text>
+  <rect x="336" y="112" width="188" height="34" rx="7" fill="#111c33" stroke="#233"/>
+  <text x="348" y="134" fill="#cbd5e1" font-size="12">Lineage traversal</text>
+  <rect x="336" y="156" width="188" height="34" rx="7" fill="#111c33" stroke="#233"/>
+  <text x="348" y="178" fill="#cbd5e1" font-size="12">Leakage / stale / blast</text>
+  <rect x="336" y="200" width="188" height="34" rx="7" fill="#111c33" stroke="#233"/>
+  <text x="348" y="222" fill="#cbd5e1" font-size="12">Claude explanations</text>
+  <text x="336" y="264" fill="#64748b" font-size="11">Deterministic first,</text>
+  <text x="336" y="280" fill="#64748b" font-size="11">LLM enrich if key present.</text>
+
+  <!-- DataHub -->
+  <rect x="610" y="70" width="220" height="240" rx="12" fill="#0f1a2e" stroke="#1e293b"/>
+  <text x="626" y="98" fill="#94a3b8" font-size="12" font-weight="700">DataHub context</text>
+  <rect x="626" y="112" width="188" height="34" rx="7" fill="#111c33" stroke="#233"/>
+  <text x="638" y="134" fill="#cbd5e1" font-size="12">MCP Server + Context Kit</text>
+  <rect x="626" y="156" width="188" height="34" rx="7" fill="#111c33" stroke="#233"/>
+  <text x="638" y="178" fill="#cbd5e1" font-size="12">ML lineage + freshness</text>
+  <rect x="626" y="200" width="188" height="34" rx="7" fill="#111c33" stroke="#233"/>
+  <text x="638" y="222" fill="#cbd5e1" font-size="12">Tags + governed proposals</text>
+  <text x="626" y="264" fill="#64748b" font-size="11">Read context, write</text>
+  <text x="626" y="280" fill="#64748b" font-size="11">findings back to the graph.</text>
+
+  <!-- arrows -->
+  <path d="M250 190 L320 190" stroke="#2dd4a7" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M540 160 L610 160" stroke="#38bdf8" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M610 220 L540 220" stroke="#f59e0b" stroke-width="2" marker-end="url(#a)"/>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <text x="558" y="150" fill="#64748b" font-size="10">read</text>
+  <text x="556" y="238" fill="#64748b" font-size="10">write</text>
+</svg>

@@ -1,0 +1,39 @@
+{
+  "name": "ml-risk-audit",
+  "version": "0.1.0",
+  "description": "Audit a model's ML lineage in DataHub for target leakage, stale features, and schema blast radius, then write findings back as governed proposals.",
+  "license": "Apache-2.0",
+  "author": "Aryan Choudhary",
+  "runtime": "datahub-skills",
+  "requires": {
+    "datahub_mcp_server": ">=0.5.0",
+    "mutation_enabled_for_write_back": true
+  },
+  "inputs": {
+    "model_urn": {
+      "type": "string",
+      "required": true,
+      "description": "DataHub urn of the ML model to audit."
+    },
+    "proposed_change": {
+      "type": "object",
+      "required": false,
+      "description": "Optional schema or feature change to score for blast radius.",
+      "properties": {
+        "dataset_urn": { "type": "string" },
+        "change_type": { "type": "string", "enum": ["rename_column", "drop_column", "modify_feature_sql"] },
+        "column": { "type": "string" }
+      }
+    }
+  },
+  "checks": ["target_leakage", "stale_feature", "schema_blast_radius"],
+  "outputs": {
+    "findings": "Ranked list of {type, severity, explanation, lineage_path, impacted, owners}.",
+    "write_back": "Applied tags plus review-gated proposals, or a dry-run preview if write access is missing."
+  },
+  "guardrails": [
+    "Findings are suspects for human review, not proofs.",
+    "Never auto-merge a proposal.",
+    "Degrade to dry-run when mutation tools are disabled."
+  ]
+}

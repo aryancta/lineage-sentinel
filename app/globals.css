@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: hsl(222 47% 6%);
+  color: hsl(210 40% 96%);
+}
+
+* {
+  border-color: hsl(215 28% 20%);
+}
+
+::selection {
+  background: hsl(158 64% 45% / 0.3);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(hsl(215 28% 20% / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(215 28% 20% / 0.35) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glow {
+  box-shadow: 0 0 0 1px hsl(158 64% 45% / 0.15), 0 20px 60px -20px hsl(158 64% 45% / 0.25);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: hsl(215 28% 24%);
+  border-radius: 8px;
+}
