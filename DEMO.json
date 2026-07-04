@@ -1,0 +1,36 @@
+{
+  "video_script": [
+    {"goto": "/", "wait_ms": 2500, "caption": "Lineage Sentinel: catch silent ML model-killers before they ship"},
+    {"scroll": 500, "wait_ms": 1200, "caption": "Leakage, stale features, and schema blast radius"},
+    {"click": "a:has-text('Open dashboard')", "wait_ms": 2000, "caption": "Open the dashboard"},
+    {"wait_ms": 1200, "caption": "A production churn model with its ML lineage graph"},
+    {"click": "button:has-text('Run audit')", "wait_ms": 3500, "caption": "The agent traverses lineage and scores risks"},
+    {"scroll": 350, "wait_ms": 1500, "caption": "Ranked risks with plain-English reasons"},
+    {"click": "button:has-text('Write to DataHub')", "wait_ms": 2000, "caption": "Write findings back as a governed proposal"},
+    {"scroll": -250, "wait_ms": 1200, "caption": "Proposal appears pending human review"},
+    {"hover": "h2:has-text('churn_predictor')", "wait_ms": 1500, "caption": "The audited model and its lineage graph"},
+    {"goto": "/settings", "wait_ms": 2200, "caption": "Bring your own Anthropic and DataHub keys"}
+  ],
+  "screenshot_shots": [
+    {"path": "/", "description": "Hero landing with lineage diagram and the three risk checks", "wait_ms": 2500},
+    {"path": "/dashboard", "description": "Model risk dashboard with seeded churn model and ML lineage graph", "wait_ms": 2200},
+    {"path": "/settings", "description": "Settings panel for Anthropic and DataHub keys, stored in localStorage", "wait_ms": 1500}
+  ],
+  "submission": {
+    "inspiration": "We kept seeing the same postmortem: a model shipped, accuracy looked great offline, then it quietly degraded in production and someone got paged at 2am. The root cause was almost never the model. It was the data supply chain: a leaked feature, a feature table that stopped refreshing, or an upstream column rename nobody flagged. DataHub already holds the lineage and freshness context to catch these, but during an incident people trace it by hand across five tools. We wanted an agent that does that traversal instantly and, just as important, writes what it learns back so the next person inherits it.",
+    "what_it_does": "Lineage Sentinel points at a production model, walks the full ML lineage from source tables through features to model versions and deployments, and runs three checks by reasoning over metadata: target leakage, stale features feeding a live model, and schema-change blast radius. Each finding has a severity, a plain-English explanation, and the exact lineage path that justifies it. With one click it writes findings back to DataHub as tags and review-gated proposals. ML platform and MLOps teams who own production models, and the data engineers upstream of them, get an early-warning system instead of a postmortem.",
+    "how_we_built_it": "We built the dashboard with Next.js 14 (App Router), TypeScript, and Tailwind with a small custom UI kit for buttons, cards, badges, and toasts. The lineage graph is a custom SVG renderer so there is no heavy graph dependency. The risk agent lives in a Next.js route handler that traverses a seeded lineage model and scores risks with a deterministic engine first, then optionally enriches explanations with the Anthropic Claude API using a key the user pastes in Settings. If the Claude call fails, it degrades back to the heuristic text so the demo never breaks. We also packaged the audit as a reusable DataHub Skill.",
+    "challenges": "Target leakage from metadata alone is a heuristic, not a proof, so we designed every finding as a suspect for human review and made every write-back a governed proposal rather than a forced change. The other hard part was staying on the right side of the originality line: DataHub already ships impact analysis, so we made sure the ML-specific reasoning over the training-data-to-deployment path and the write-back loop are the visible center of the product, not a rebuild of downstream enumeration.",
+    "accomplishments": "The whole thing runs with zero setup: seeded synthetic ML lineage means a judge sees a populated graph, a ranked risk list, and a working write-back loop in under a minute, with no API key. We are proud that the agent contributes back to the graph instead of only reading it, and that it degrades gracefully at every external boundary.",
+    "what_we_learned": "Framing matters as much as detection. Once we treated findings as review-gated proposals instead of verdicts, the product felt trustworthy and the write-back loop became the most compelling part of the demo. We also learned how much clarity a plain-English explanation plus a highlighted lineage path adds over a raw severity score.",
+    "whats_next": [
+      "Wire the live DataHub MCP Server mutation tools so proposals land in a real instance",
+      "Add CI Guardian mode that posts a risk summary on pull requests touching feature or model code",
+      "Expand checks to null-as-zero semantics and concept-drift signals from freshness history",
+      "Publish the ML Risk Audit Skill to the DataHub Skills registry",
+      "Support multi-model portfolio scans with a ranked org-wide risk board"
+    ],
+    "built_with": ["next.js-14", "typescript", "tailwindcss", "react", "anthropic-claude", "datahub", "docker", "lucide-react"],
+    "category_hint": "Autonomous agent for ML lineage and data governance on DataHub"
+  }
+}
